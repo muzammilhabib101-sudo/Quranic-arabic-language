@@ -1,16 +1,20 @@
 // Service worker: makes the installed app open fast and work offline.
 // Pages: network first, falling back to the cached copy.
 // Build files, fonts, icons, audio, slides: cache first (they rarely change).
-const VERSION = "v2";
+const VERSION = "v3";
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const BASE = new URL(self.registration.scope).pathname; // "/" or "/repo/"
 
-const PRECACHE = ["", "ur/", "en/", "offline.html", "manifest.webmanifest", "icons/icon-192.png"].map((p) => BASE + p);
+const PRECACHE = ["", "ur/", "en/", "offline/", "manifest.webmanifest", "icons/icon-192.png"].map((p) => BASE + p);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(PAGES).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()),
+    // One by one, so a single missing file can't stop the worker from installing.
+    caches
+      .open(PAGES)
+      .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -53,7 +57,7 @@ async function networkFirst(request) {
       const lang = new URL(request.url).pathname.startsWith(BASE + "en/") ? "en/" : "ur/";
       const home = await caches.match(BASE + lang);
       if (home && new URL(request.url).pathname === BASE + lang) return home;
-      const offline = await caches.match(BASE + "offline.html");
+      const offline = await caches.match(BASE + "offline/");
       if (offline) return offline;
       if (home) return home;
     }
