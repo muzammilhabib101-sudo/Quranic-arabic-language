@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<title>آف لائن · Offline</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f1115; color: #ece9e2; font-family: system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 28rem; }
+  .tile { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #d4a64a; color: #1a1408; font-size: 40px; }
+  h1 { font-size: 1.4rem; margin: 20px 0 8px; }
+  p { color: #a3a8b3; line-height: 1.7; margin: 4px 0; }
+  .en { direction: ltr; }
+  button { margin-top: 20px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #d4a64a; color: #1a1408; font-size: 1rem; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tile" aria-hidden="true">ع</div>
+  <h1>آپ آف لائن ہیں</h1>
+  <p>یہ صفحہ ابھی محفوظ نہیں ہوا۔ جو اسباق آپ پہلے کھول چکے ہیں وہ انٹرنیٹ کے بغیر بھی چلیں گے۔</p>
+  <p class="en">You're offline. This page hasn't been saved yet — lessons you've opened before still work without internet.</p>
+  <button type="button" onclick="location.reload()">دوبارہ کوشش کریں · Retry</button>
+</main>
+</body>
+</html>

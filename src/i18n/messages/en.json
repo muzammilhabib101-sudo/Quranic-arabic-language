@@ -8,7 +8,10 @@
     "tagline": "Understand the Quran, word by word",
     "skipToContent": "Skip to content",
     "credits": "Credits",
-    "footerNote": "Free to use. No account, no tracking."
+    "footerNote": "Free to use. No account, no tracking.",
+    "install": "Install app",
+    "installIos": "Tap the Share button, then “Add to Home Screen”.",
+    "close": "Close"
   },
   "nav": {
     "label": "Main navigation",

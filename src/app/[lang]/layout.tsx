@@ -7,6 +7,7 @@ import { dirOf, hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import SiteHeader from "@/components/SiteHeader";
 import BottomNav from "@/components/BottomNav";
+import { asset } from "@/lib/base-path";
 import SettingsEffect, { settingsScript } from "@/components/SettingsEffect";
 
 export const dynamicParams = false;
@@ -29,6 +30,16 @@ export async function generateMetadata({
   return {
     title: { default: dict.meta.title, template: `%s · ${dict.meta.title}` },
     description: dict.meta.description,
+    applicationName: dict.site.name,
+    appleWebApp: {
+      capable: true,
+      title: dict.site.name,
+      statusBarStyle: "black-translucent",
+    },
+    icons: {
+      icon: [{ url: asset("/icons/icon-192.png"), sizes: "192x192", type: "image/png" }],
+      apple: [{ url: asset("/icons/apple-touch-icon.png"), sizes: "180x180" }],
+    },
   };
 }
 

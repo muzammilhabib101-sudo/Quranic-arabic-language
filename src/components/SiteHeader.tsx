@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import LanguageSwitch from "./LanguageSwitch";
 import TopNav from "./TopNav";
+import InstallApp from "./InstallApp";
 
 export default function SiteHeader({
   lang,
@@ -26,6 +27,13 @@ export default function SiteHeader({
         </Link>
         <div className="flex items-center gap-2 md:gap-3">
           <TopNav lang={lang} labels={dict.nav} />
+          <InstallApp
+            labels={{
+              install: dict.site.install,
+              installIos: dict.site.installIos,
+              close: dict.site.close,
+            }}
+          />
           <Link
             href={`/${lang}/search/`}
             aria-label={dict.search.label}
